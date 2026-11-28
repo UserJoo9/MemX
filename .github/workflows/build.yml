@@ -69,3 +69,13 @@ jobs:
         with:
           files: MemX.exe
           generate_release_notes: true
+
+      - name: Publish Latest Release (on main push or manual dispatch)
+        if: github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: MemX Latest
+          files: MemX.exe
+          generate_release_notes: true
+          make_latest: "true"
